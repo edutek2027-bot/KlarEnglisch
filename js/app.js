@@ -1,0 +1,152 @@
+{
+const SK = ['words','grammar','listening','reading','writing'];
+const T = {
+  de:{words:'Wortschatz',grammar:'Grammatik',listening:'Hören',reading:'Lesen',writing:'Schreiben',home:'Start',mist:'Fehlerheft',plan:'Jahresplan',cls:'Klasse',lang:'Sprache',
+    h1:'Bring die Straße zum Leuchten',intro:'Jedes Haus trainiert einen Teil deines Englisch. Mit richtigen Antworten gehen die Fenster an.',lit:n=>`${n} von 6 Fenstern`,
+    today:'Heute für dich',todayP:'Das bringt dir jetzt am meisten:',fix:n=>`${n} Fehler wiederholen`,fixP:'Was falsch war, kommt hier noch einmal.',weak:'Hier leuchtet noch am wenigsten.',next:'Danach weitermachen.',
+    can:'Das kann ich schon',canP:'Schätz dich ehrlich ein. Das sieht nur du.',back:'Zurück zur Straße',listen:'Anhören',slow:'Langsam',stop:'Stopp',
+    learn:'Zuerst anhören und lernen',learnP:'Sprich jedes Wort laut nach. Dann starte den Test.',start:'Test starten',type:'Schreib das englische Wort',check:'Prüfen',nextq:'Weiter',end:'Ergebnis ansehen',
+    ok:'Richtig!',no:'Noch nicht.',sol:'Richtig ist:',of:(a,b)=>`Frage ${a} von ${b}`,res:(a,b)=>`${a} von ${b} richtig`,resOk:'Alles richtig. Stark!',resNo:'Die falschen Antworten warten im Fehlerheft auf dich.',again:'Noch einmal',
+    script:'Das hast du gehört',tap:'Tippe auf unterstrichene Wörter für die Übersetzung.',hear:'Hör zuerst einmal ganz zu. Lies dann die Fragen und hör noch einmal.',noTts:'Dein Browser kann gerade nicht vorlesen. Hier ist der Text zum Mitlesen.',
+    task:'Aufgabe',help:'Satzanfänge zum Einfügen',your:'Dein Text',wc:(n,m)=>`${n} von mindestens ${m} Wörtern`,checks:'Selbst-Check',checkNote:'Geprüft werden Form und typische Fehler, nicht der Inhalt und nicht die ganze Grammatik.',yes:'passt',nope:'offen',model:'Beispieltext ansehen',hide:'Beispieltext ausblenden',saveW:'Text abgeben',savedW:'Abgegeben. Deine Fenster sind aktualisiert.',
+    c:['Genug Wörter','Jeder Satz beginnt groß','„I“ ist immer großgeschrieben','Der Text endet mit Satzzeichen oder Gruß','Mindestens zwei Bindewörter (and, but, because …)','Keine typischen Fehler gefunden'],
+    mistP:'Beantworte die Frage richtig, dann verschwindet sie aus dem Heft.',mist0:'Keine offenen Fehler. Such dir ein Haus aus und übe weiter.',planP:l=>`Acht Themen für ein Schuljahr, ungefähres Niveau ${l}.`,ready:'zum Ausprobieren bereit',
+    foot:'Prototyp mit einem spielbaren Thema pro Klasse. Der gezeigte Fortschritt ist ein Beispiel. Themen und Niveaus sind ein Vorschlag, noch nicht mit Lehrplan oder Schulbuch abgeglichen.',foot2:'Prototyp mit einem spielbaren Thema pro Klasse. Themen und Niveaus sind ein Vorschlag, noch nicht mit Lehrplan oder Schulbuch abgeglichen.',reset:'Fortschritt auf null'},
+  tr:{words:'Kelime',grammar:'Gramer',listening:'Dinleme',reading:'Okuma',writing:'Yazma',home:'Başlangıç',mist:'Hata defteri',plan:'Yıllık plan',cls:'Sınıf',lang:'Dil',
+    h1:'Sokağın ışıklarını yak',intro:'Her bina İngilizcenin bir bölümünü çalıştırır. Doğru cevaplarla pencereler aydınlanır.',lit:n=>`6 pencereden ${n}`,
+    today:'Bugün senin için',todayP:'Şu an sana en çok bunlar yarar:',fix:n=>`${n} hatayı tekrarla`,fixP:'Yanlış yaptıkların burada tekrar gelir.',weak:'En az ışık burada yanıyor.',next:'Sonra buradan devam et.',
+    can:'Bunları yapabiliyorum',canP:'Kendini dürüstçe değerlendir. Bunu yalnızca sen görürsün.',back:'Sokağa dön',listen:'Dinle',slow:'Yavaş',stop:'Durdur',
+    learn:'Önce dinle ve öğren',learnP:'Her kelimeyi yüksek sesle tekrar et. Sonra teste başla.',start:'Teste başla',type:'İngilizce kelimeyi yaz',check:'Kontrol et',nextq:'Devam',end:'Sonucu gör',
+    ok:'Doğru!',no:'Henüz değil.',sol:'Doğrusu:',of:(a,b)=>`Soru ${a} / ${b}`,res:(a,b)=>`${b} sorudan ${a} doğru`,resOk:'Hepsi doğru. Harika!',resNo:'Yanlış cevapların hata defterinde seni bekliyor.',again:'Tekrar dene',
+    script:'Dinlediğin metin',tap:'Çevirisini görmek için altı çizili kelimelere dokun.',hear:'Önce bir kez baştan sona dinle. Sonra soruları oku ve tekrar dinle.',noTts:'Tarayıcın şu anda sesli okuyamıyor. Metni buradan okuyabilirsin.',
+    task:'Görev',help:'Eklenebilir cümle başlangıçları',your:'Metnin',wc:(n,m)=>`En az ${m} kelimeden ${n}`,checks:'Kendini kontrol et',checkNote:'Biçim ve sık yapılan hatalar kontrol edilir; içerik ve gramerin tamamı kontrol edilmez.',yes:'tamam',nope:'eksik',model:'Örnek metni göster',hide:'Örnek metni gizle',saveW:'Metni teslim et',savedW:'Teslim edildi. Pencerelerin güncellendi.',
+    c:['Yeterli kelime','Her cümle büyük harfle başlıyor','“I” her zaman büyük','Metin noktalama ya da selamla bitiyor','En az iki bağlaç (and, but, because …)','Sık yapılan hata bulunmadı'],
+    mistP:'Soruyu doğru cevaplayınca defterden silinir.',mist0:'Açık hatan yok. Bir bina seç ve çalışmaya devam et.',planP:l=>`Bir okul yılı için sekiz konu, yaklaşık seviye ${l}.`,ready:'denemeye hazır',
+    foot:'Her sınıf için bir konusu çalışan prototip. Gösterilen ilerleme örnektir. Konular ve seviyeler öneridir; müfredat ya da ders kitabıyla henüz karşılaştırılmadı.',foot2:'Her sınıf için bir konusu çalışan prototip. Konular ve seviyeler öneridir; müfredat ya da ders kitabıyla henüz karşılaştırılmadı.',reset:'İlerlemeyi sıfırla'}
+};
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const KEY = 'klarenglisch-v1';
+const sample = () => ({lang:(navigator.language||'').startsWith('tr')?'tr':'de', cls:1, sample:true, draft:{}, can:{'1.0':true,'2.0':true,'3.0':true,'4.0':true},
+  best:Object.fromEntries([1,2,3,4].flatMap(c=>[[c+'.words',5],[c+'.grammar',4],[c+'.listening',2],[c+'.reading',4],[c+'.writing',0]])),
+  err:[1,2,3,4].flatMap(c=>[c+'.words.0',c+'.grammar.3'])});
+let S, Q = null, ttsFail = false, playing = 0;
+const t = k => T[S.lang][k], L = a => a[S.lang==='de'?0:1], C = () => CONTENT[S.cls];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const best = s => S.best[S.cls+'.'+s] || 0;
+const setBest = (s,n) => { const k=S.cls+'.'+s; S.best[k]=Math.max(S.best[k]||0,n); save(); };
+const errs = () => S.err.filter(k => k[0] == S.cls);
+const route = () => { const h = location.hash.slice(1); return [...SK,'mistakes','plan'].includes(h) ? h : 'home'; };
+
+// --- Vorlesen (Sprachausgabe des Browsers)
+function stopSay(){ playing++; try { speechSynthesis.cancel(); } catch {} }
+function say(lines, rate=.95){
+  stopSay();
+  const fail = () => { if(!ttsFail){ ttsFail = true; render(); } };
+  if(!('speechSynthesis' in window)) return fail();
+  const id = playing, vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>/GB/.test(b.lang)-/GB/.test(a.lang));
+  let started = false;
+  lines.forEach((x,i)=>{ const u = new SpeechSynthesisUtterance(x); u.lang='en-GB'; u.rate=rate; const v=vs[lines.length>1&&i%2&&vs[1]?1:0]; if(v) u.voice=v; if(lines.length>1) u.pitch=i%2?.8:1.15;
+    u.onstart=()=>started=true; u.onerror=e=>{ if(id===playing && !/cancel|interrupt/.test(e.error)) fail(); }; speechSynthesis.speak(u); });
+  setTimeout(()=>{ if(id===playing && !started) fail(); }, 4000);
+}
+
+// --- Fragen
+function question(key){
+  const [c,s,i] = key.split('.'), d = CONTENT[c];
+  if(s==='words'){ const w=d.words[i]; return {key, type:1, q:S.lang==='de'?w[1]:w[2], a:w[0], why:w[3]}; }
+  const x = d[s].q[i]; return {key, q:x[0], opts:x[1], a:x[2], why:L(x[3]), src:s};
+}
+const count = s => s==='words' ? C().words.length : C()[s].q.length;
+function startQuiz(s){ Q = {s, keys: s==='mistakes'?errs():Array.from({length:count(s)},(_,i)=>`${S.cls}.${s}.${i}`), i:0, right:0, pick:null}; }
+function answer(v){
+  if(!Q || Q.pick!==null) return;
+  const x = question(Q.keys[Q.i]), norm = s => s.trim().toLowerCase().replace(/\s+/g,' ');
+  Q.pick = v; Q.good = x.type ? norm(v)===norm(x.a) : v===x.a;
+  if(Q.good){ Q.right++; if(Q.s==='mistakes') S.err=S.err.filter(k=>k!==x.key); }
+  else if(!S.err.includes(x.key)) S.err.push(x.key);
+  save(); render(); $('#next')?.focus();
+}
+function next(){
+  Q.i++; Q.pick=null;
+  if(Q.i>=Q.keys.length){ Q.done=true; if(Q.s!=='mistakes') setBest(Q.s, Math.floor(Q.right/Q.keys.length*6)); }
+  render(); ($('#typed')||$('#result')||$('.opts button'))?.focus();
+}
+function quizHtml(){
+  if(Q.done){ const all=Q.right===Q.keys.length; return `<div class="quiz stack" id="result" tabindex="-1"><h2>${t('res')(Q.right,Q.keys.length)}</h2><p>${all?t('resOk'):t('resNo')}</p><div class="row"><a class="btn" href="#home">${t('back')}</a>${Q.s!=='mistakes'?`<button class="btn alt" data-do="again">${t('again')}</button>`:''}${!all&&Q.s!=='mistakes'?`<a class="btn alt" href="#mistakes">${t('mist')}</a>`:''}</div></div>`; }
+  const x=question(Q.keys[Q.i]), done=Q.pick!==null, n=Q.keys.length;
+  const ctx = Q.s==='mistakes' && x.src && x.src!=='grammar' ? `<details><summary>${t(x.src)}: ${C()[x.src].title}</summary><div class="text">${x.src==='reading'?textHtml():scriptHtml()}</div></details>`:'';
+  return `<div class="quiz stack"><small>${t('of')(Q.i+1,n)}</small><div class="bar"><i style="width:${(Q.i+(done?1:0))/n*100}%"></i></div>${ctx}
+  ${x.type?`<label for="typed">${t('type')}</label><p class="q">${x.q}</p><form id="tf" class="stack"><input type="text" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" value="${done?esc(Q.pick):''}" ${done?'readonly':''}>${done?'':`<button class="btn">${t('check')}</button>`}</form>`
+  :`<p class="q" lang="en">${x.q}</p><div class="opts" lang="en">${x.opts.map((o,i)=>`<button data-pick="${i}" ${done?'disabled':''} class="${done?(i===x.a?'ok':i===Q.pick?'no':''):''}">${o}</button>`).join('')}</div>`}
+  <div aria-live="polite">${done?`<div class="fb ${Q.good?'ok':'no'}"><b>${Q.good?t('ok'):t('no')}</b> ${!Q.good?`${t('sol')} <b lang="en">${x.type?x.a:x.opts[x.a]}</b>.`:''}<br>${x.why}</div>`:''}</div>
+  ${done?`<button class="btn" id="next" data-do="next">${Q.i+1<n?t('nextq'):t('end')}</button>`:''}</div>`;
+}
+const textHtml = () => C().reading.text.split('\n').map(p=>`<p>${p.replace(/\{(.+?)\|(.+?)\|(.+?)\}/g,(_,e,d,r)=>`<button data-gloss="${S.lang==='de'?d:r}">${e}</button>`)}</p>`).join('');
+const scriptHtml = () => C().listening.lines.map(l=>`<p><b>${l[0]}:</b> ${l[1]}</p>`).join('');
+
+// --- Schreiben: einfache, ehrliche Formprüfung
+const LINK=/\b(and|but|because|so|then|first|however|although|when|if|also|after|before|finally)\b/gi;
+const BAD=/\b(informations|homeworks|peoples|advices|equipments|(he|she|it) (have|don't|do|go|like)|i am agree|more better|since (two|three|four|five|\d{1,2}) (years|months|weeks)|didn't (went|saw|had|was|bought)|if i would|i am \w+ years? alt)\b/i;
+function checks(x){
+  x=x.replace(/[’‘]/g,"'"); const words=x.match(/[A-Za-zÀ-ž0-9'-]+/g)||[], body=x.trim(), some=words.length>=8;
+  const lines=body.split('\n').filter(l=>l.trim());
+  return {n:words.length, r:[words.length>=C().writing.min,
+    some && lines.every((l,i)=>/^[^A-Za-zÀ-ž]*[A-ZÀ-ÞĞİŞ0-9]/.test(l.trim())) && !/[.!?]\s+[a-zà-ÿ]/.test(body),
+    some && !/(^|[\s"(])i(?=[\s',.!?]|$)/.test(body),
+    some && (/[.!?]["')]*$/.test(body) || (lines.length>1 && lines.at(-1).trim().split(/\s+/).length<=3)),
+    new Set((x.match(LINK)||[]).map(w=>w.toLowerCase())).size>=2,
+    some && !BAD.test(x)]};
+}
+const checkHtml = () => { const k=checks(S.draft[S.cls]||''); return `<p><b>${t('wc')(k.n,C().writing.min)}</b></p><ul class="checks">${t('c').map((c,i)=>`<li class="${k.r[i]?'ok':'no'}"><span>${c}</span><b>${k.r[i]?t('yes'):t('nope')}</b></li>`).join('')}</ul>`; };
+
+// --- Seiten
+const hero = (s,title,p='') => `<section class="hero" style="background:${HOUSE_COLOR[s]}"><div class="w"><div class="stack"><a href="#home">${t('back')}</a><h1 lang="en">${title}</h1><p>${t(s)}. ${p}</p></div>${house(s,best(s))}</div></section>`;
+const views = {
+  home(){
+    const o=[...SK].sort((a,b)=>best(a)-best(b)), e=errs().length;
+    const li=(h,a,b,n)=>`<li><a href="#${h}"><span>${a}</span><b>${n}</b><small>${b}</small></a></li>`;
+    return `<section class="scene">${SKYLINE}<div class="road"></div><div class="w"><h1>${t('h1')}</h1><p>${t('intro')}</p><nav class="street">${SK.map(s=>`<a href="#${s}">${house(s,best(s))}<span>${t(s)}<i>${t('lit')(best(s))}</i></span></a>`).join('')}</nav></div></section>
+    <section class="sec"><div class="w two"><div class="stack"><h2>${t('today')}</h2><p class="mut">${t('todayP')}</p><ul class="steps">${e?li('mistakes',t('fix')(e),t('fixP'),''):''}${li(o[0],`${t(o[0])}: ${C()[o[0]].title||C().topic}`,t('weak'),best(o[0])+'/6')}${li(o[1],`${t(o[1])}: ${C()[o[1]].title||C().topic}`,t('next'),best(o[1])+'/6')}</ul></div>
+    <div class="stack can"><h2>${t('can')}</h2><p class="mut">${t('canP')}</p><div>${C().can.map((c,i)=>`<label><input type="checkbox" id="can${i}" data-can="${i}" ${S.can[S.cls+'.'+i]?'checked':''}>${L(c)}</label>`).join('')}</div></div></div></section>`;
+  },
+  words(){ return hero('words',C().topic)+`<section class="sec"><div class="w stack">${Q?quizHtml():`<h2>${t('learn')}</h2><p>${t('learnP')}</p><div class="words">${C().words.map((w,i)=>`<div class="word"><b lang="en">${w[0]}</b><button class="say" data-say="${i}" aria-label="${t('listen')}: ${w[0]}">${t('listen')}</button><span>${L([w[1],w[2]])}</span><small lang="en">${w[3]}</small></div>`).join('')}</div>${ttsFail?`<p class="mut">${t('noTts')}</p>`:''}<button class="btn" data-do="start">${t('start')}</button>`}</div></section>`; },
+  grammar(){ const g=C().grammar; if(!Q) startQuiz('grammar'); return hero('grammar',g.title)+`<section class="sec"><div class="w two"><div class="stack"><p>${L(g.rule)}</p><table class="rule">${g.table.map(r=>`<tr><td>${r[0].split('|')[S.lang==='de'?0:r[0].includes('|')?1:0]}</td><td lang="en">${r[1]}</td></tr>`).join('')}</table></div>${quizHtml()}</div></section>`; },
+  listening(){ const l=C().listening; if(!Q) startQuiz('listening'); return hero('listening',l.title,t('hear'))+`<section class="sec"><div class="w two"><div class="stack"><div class="row"><button class="btn" data-do="play">${t('listen')}</button><button class="btn alt" data-do="slow">${t('slow')}</button><button class="btn alt" data-do="stop">${t('stop')}</button></div>${ttsFail?`<p>${t('noTts')}</p>`:''}${ttsFail||Q.done?`<h3>${t('script')}</h3><div class="text stack" lang="en">${scriptHtml()}</div>`:''}</div>${quizHtml()}</div></section>`; },
+  reading(){ const r=C().reading; if(!Q) startQuiz('reading'); return hero('reading',r.title,t('tap'))+`<section class="sec"><div class="w two"><div class="text stack" lang="en">${textHtml()}</div>${quizHtml()}</div></section>`; },
+  writing(){ const w=C().writing; return hero('writing',w.title,L(w.task))+`<section class="sec"><div class="w two"><div class="stack"><h2>${t('task')}</h2><ul>${w.points.map(p=>`<li>${L(p)}</li>`).join('')}</ul><h3>${t('help')}</h3><div class="chips" lang="en">${w.help.map((h,i)=>`<button data-help="${i}">${h}</button>`).join('')}</div><label for="draft"><b>${t('your')}</b></label><textarea id="draft" lang="en" spellcheck="false">${esc(S.draft[S.cls]||'')}</textarea></div>
+    <div class="quiz stack"><h2>${t('checks')}</h2><div id="checks">${checkHtml()}</div><small style="display:block">${t('checkNote')}</small><div class="row"><button class="btn" data-do="submit">${t('saveW')}</button><button class="btn alt" data-do="model">${Q?.model?t('hide'):t('model')}</button></div><p id="saved" aria-live="polite"></p>${Q?.model?`<div class="text" lang="en" style="white-space:pre-line">${w.model}</div>`:''}</div></div></section>`; },
+  mistakes(){ if(!Q&&errs().length) startQuiz('mistakes'); return `<section class="sec"><div class="w stack"><h1>${t('mist')}</h1><p>${Q?t('mistP'):t('mist0')}</p>${Q?quizHtml():`<a class="btn" href="#home">${t('back')}</a>`}</div></section>`; },
+  plan(){ return `<section class="sec"><div class="w stack"><h1>${t('plan')}, ${S.cls}. ${t('cls')}</h1><p>${t('planP')(C().level)}</p><ol class="plan">${C().plan.map(p=>`<li><b lang="en">${p[0]}</b><span lang="en">${p[1]}</span>${p[0]===C().topic?` <em>${t('ready')}</em>`:''}</li>`).join('')}</ol></div></section>`; }
+};
+function render(){
+  const r=route(); document.documentElement.lang=S.lang;
+  const nav=(h,x)=>`<a href="#${h}" ${r===h?'aria-current="page"':''}>${x}</a>`;
+  $('#top').innerHTML=`<div class="w"><a class="logo" href="#home">KlarEnglisch</a>${nav('mistakes',`${t('mist')} (${errs().length})`)}${nav('plan',t('plan'))}<div class="seg" role="group" aria-label="${t('cls')}"><span>${t('cls')}</span>${[1,2,3,4].map(c=>`<button data-cls="${c}" aria-pressed="${S.cls===c}">${c}</button>`).join('')}</div><div class="seg" role="group" aria-label="${t('lang')}">${['de','tr'].map(l=>`<button data-lang="${l}" aria-label="${l==='de'?'Deutsch':'Türkçe'}" aria-pressed="${S.lang===l}">${l.toUpperCase()}</button>`).join('')}</div></div>`;
+  app.innerHTML=views[r]();
+  $('#foot').innerHTML=`<div class="w"><p>${S.sample?t('foot'):t('foot2')}</p><button data-do="reset">${t('reset')}</button></div>`;
+}
+const go = () => { stopSay(); Q=null; render(); scrollTo(0,0); app.focus({preventScroll:true}); };
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.cls){ S.cls=+d.cls; save(); stopSay(); Q=null; render(); $(`[data-cls="${d.cls}"]`).focus(); }
+  else if(d.lang){ S.lang=d.lang; save(); render(); $(`[data-lang="${d.lang}"]`).focus(); }
+  else if(d.pick) answer(+d.pick);
+  else if(d.say) say([C().words[d.say][0], C().words[d.say][3]]);
+  else if(d.gloss){ if(!b.dataset.open){ b.dataset.open=1; b.append(` (${d.gloss})`); } else { delete b.dataset.open; b.lastChild.remove(); } }
+  else if(d.help){ const a=$('#draft'), h=C().writing.help[d.help], pre=a.value.slice(0,a.selectionStart), post=a.value.slice(a.selectionEnd); const ins=(pre&&!/\s$/.test(pre)?' ':'')+h+' '; a.value=pre+ins+post; a.focus(); a.selectionStart=a.selectionEnd=(pre+ins).length; draft(); }
+  else ({start(){ startQuiz('words'); render(); $('#typed').focus(); }, next, again(){ const s=Q.s; Q=null; if(s!=='words') startQuiz(s); render(); app.focus(); },
+    play(){ say(C().listening.lines.map(l=>l[1])); }, slow(){ say(C().listening.lines.map(l=>l[1]),.7); }, stop:stopSay,
+    model(){ Q=Q?.model?null:{model:true}; render(); $('[data-do=model]').focus(); },
+    submit(){ const r=checks(S.draft[S.cls]||'').r; const n=r.filter(Boolean).length; setBest('writing', r[0]?n:Math.min(n,3)); render(); $('#saved').textContent=t('savedW'); $('[data-do=submit]').focus(); },
+    reset(){ S={...S,best:{},err:[],can:{},draft:{},sample:false}; save(); go(); }})[d.do]?.();
+});
+function draft(){ S.draft[S.cls]=$('#draft').value; save(); $('#checks').innerHTML=checkHtml(); }
+document.addEventListener('input', e=>{ if(e.target.id==='draft') draft(); });
+document.addEventListener('change', e=>{ const i=e.target.dataset.can; if(i){ S.can[S.cls+'.'+i]=e.target.checked; save(); } });
+document.addEventListener('submit', e=>{ e.preventDefault(); const v=$('#typed').value; if(v.trim()) answer(v); });
+addEventListener('hashchange', go);
+const start = d => { let old=null; try { old=JSON.parse(localStorage.getItem(KEY)); } catch {} S={...sample(),...old,...d?.S}; Q=d?.Q||null; render(); };
+const hot = window.claude?.hot; hot?.snapshot?.(()=>({S,Q}));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
