@@ -74,3 +74,7 @@ textarea{min-height:260px;resize:vertical;line-height:1.6}
 .seg span{margin-right:6px}
 @media(max-width:640px){#top .w{gap:0 14px}#top a{font-size:15px}#top .logo{font-size:20px}.seg span{display:none}.seg button{min-width:44px}#top .seg:last-child{margin-left:auto}
 .hero .w{grid-template-columns:1fr 104px;gap:12px}.scene .street{margin-inline:-8px}.street i{font-size:13px}}
+.topic{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;font-weight:800}
+.topic b{font:600 22px 'Baloo 2',sans-serif}
+select{font:inherit;font-weight:800;color:#33203f;background:#fff3df;border:2px solid #33203f;border-radius:12px;min-height:46px;padding:6px 12px;max-width:100%}
+.plan .row{margin-top:8px}
