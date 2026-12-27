@@ -40,8 +40,7 @@ const CONTENT = {
     points: [['Wie heißt du und wie alt bist du?', 'Adın ne, kaç yaşındasın?'], ['Welche Fächer magst du, welche nicht?', 'Hangi dersleri seviyorsun, hangilerini sevmiyorsun?'], ['Was machst du nach der Schule?', 'Okuldan sonra ne yapıyorsun?']],
     help: ['My name is', 'My favourite subject is', "I don't like", 'After school I'],
     model: "Hello! My name is Selin and I am ten years old. I live in Graz with my mum and my brother. My favourite subject is Art because I love colours. I don't like Maths, but my teacher is nice. After school I do my homework and then I play basketball."},
-  can: [['Ich kann mich vorstellen.', 'Kendimi tanıtabilirim.'], ['Ich kann über meinen Schultag erzählen.', 'Okul günümü anlatabilirim.'], ['Ich kann die Uhrzeit verstehen und sagen.', 'Saati anlayıp söyleyebilirim.'], ['Ich kann einfache Fragen stellen.', 'Basit sorular sorabilirim.']],
-  plan: [['Hello and welcome', 'to be, a / an'], ['My school day', 'present simple'], ['Family and friends', "have got, 's"], ['My home', 'there is / there are, prepositions'], ['Food and shopping', 'some / any, how much / how many'], ['Animals', 'can / can’t, plurals'], ['Free time', 'present continuous'], ['Seasons and holidays', 'dates, simple past: was / were']]
+  can: [['Ich kann mich vorstellen.', 'Kendimi tanıtabilirim.'], ['Ich kann über meinen Schultag erzählen.', 'Okul günümü anlatabilirim.'], ['Ich kann die Uhrzeit verstehen und sagen.', 'Saati anlayıp söyleyebilirim.'], ['Ich kann einfache Fragen stellen.', 'Basit sorular sorabilirim.']]
 },
 2: {
   level: 'A1 – A2', topic: 'A weekend in London',
@@ -82,8 +81,7 @@ const CONTENT = {
     points: [['Wo warst du und mit wem?', 'Neredeydin ve kiminleydin?'], ['Was hast du gesehen und gemacht?', 'Neler gördün, neler yaptın?'], ['Was war lustig oder schlecht?', 'Ne komikti ya da kötüydü?']],
     help: ['Dear Sam,', 'Last weekend we went to', 'First we', 'Then we', 'The best thing was', 'See you soon,'],
     model: "Dear Sam,\nLast weekend we went to Salzburg with my aunt. First we walked up to the castle. The view was fantastic! Then we ate some ice cream near the river, but a bird took my brother's cone. We laughed so much! The weather was bad on Sunday, so we visited a museum. The best thing was the train ride home because we played cards.\nSee you soon,\nEmre"},
-  can: [['Ich kann erzählen, was ich am Wochenende gemacht habe.', 'Hafta sonu ne yaptığımı anlatabilirim.'], ['Ich kann nach dem Weg fragen.', 'Yol sorabilirim.'], ['Ich kann eine Postkarte schreiben.', 'Kartpostal yazabilirim.'], ['Ich kann eine kurze Geschichte verstehen.', 'Kısa bir hikâyeyi anlayabilirim.']],
-  plan: [['Back to school', 'present simple / continuous'], ['A weekend in London', 'past simple'], ['In town', 'directions, prepositions'], ['Feeling ill', 'should / shouldn’t'], ['Sports and records', 'comparison of adjectives'], ['Plans and parties', 'going to'], ['Wild animals', 'adverbs of manner'], ['Stories and mysteries', 'past simple, linking words']]
+  can: [['Ich kann erzählen, was ich am Wochenende gemacht habe.', 'Hafta sonu ne yaptığımı anlatabilirim.'], ['Ich kann nach dem Weg fragen.', 'Yol sorabilirim.'], ['Ich kann eine Postkarte schreiben.', 'Kartpostal yazabilirim.'], ['Ich kann eine kurze Geschichte verstehen.', 'Kısa bir hikâyeyi anlayabilirim.']]
 },
 3: {
   level: 'A2', topic: 'Adventure and sport',
@@ -124,8 +122,7 @@ const CONTENT = {
     points: [['Was hast du zum ersten Mal ausprobiert?', 'İlk kez neyi denedin?'], ['Wie hast du dich davor und danach gefühlt?', 'Öncesinde ve sonrasında ne hissettin?'], ['Würdest du es weiterempfehlen? Warum?', 'Başkalarına önerir misin? Neden?']],
     help: ['I have always wanted to', 'At first I was nervous because', 'However,', 'In the end', 'If you get the chance,'],
     model: "Have you ever been in a kayak? I hadn't, until last Saturday! I have always wanted to try it, so my cousin took me to a lake near Villach.\nAt first I was nervous because the water was very cold. The teacher showed us how to hold the paddle and how to turn. However, after five minutes I fell in! Everybody laughed, and I laughed too.\nIn the end I paddled across the whole lake. My arms hurt, but I felt really proud. If you get the chance, try it. You don't need to be strong, but you should bring dry clothes!"},
-  can: [['Ich kann über Erfahrungen sprechen.', 'Deneyimlerim hakkında konuşabilirim.'], ['Ich kann ein kurzes Interview verstehen.', 'Kısa bir röportajı anlayabilirim.'], ['Ich kann meine Meinung begründen.', 'Fikrimi gerekçelendirebilirim.'], ['Ich kann einen Blogeintrag schreiben.', 'Blog yazısı yazabilirim.']],
-  plan: [['Teen life', 'present tenses, adverbs of frequency'], ['Adventure and sport', 'present perfect'], ['Media and me', 'present perfect / past simple'], ['Food around the world', 'countable / uncountable, passive (intro)'], ['Our planet', 'will, if-clauses type 1'], ['Accidents and heroes', 'past continuous'], ['The USA', 'relative clauses'], ['Rules and rights', 'must, have to, be allowed to']]
+  can: [['Ich kann über Erfahrungen sprechen.', 'Deneyimlerim hakkında konuşabilirim.'], ['Ich kann ein kurzes Interview verstehen.', 'Kısa bir röportajı anlayabilirim.'], ['Ich kann meine Meinung begründen.', 'Fikrimi gerekçelendirebilirim.'], ['Ich kann einen Blogeintrag schreiben.', 'Blog yazısı yazabilirim.']]
 },
 4: {
   level: 'A2 – B1', topic: 'My future job',
@@ -137,15 +134,15 @@ const CONTENT = {
     ['salary', 'Gehalt', 'maaş', 'The salary is paid every month.'],
     ['experience', 'Erfahrung', 'deneyim', 'Do you have any work experience?']],
   grammar: {
-    title: 'If-clauses, type 1 and 2',
-    rule: ['Type 1 ist möglich und realistisch, type 2 ist vorgestellt oder unwahrscheinlich. Im if-Teil steht nie will oder would.', 'Type 1 mümkün ve gerçekçi, type 2 ise hayalî ya da düşük olasılıklıdır. If bölümünde will ya da would kullanılmaz.'],
-    table: [['Type 1', 'If I work hard, I will pass.'], ['Type 2', 'If I had more time, I would help you.'], ['Rat|Öğüt', 'If I were you, I would ask.']],
+    title: 'Reported speech',
+    rule: ['Mit reported speech gibst du wieder, was jemand gesagt hat. Steht das Einleitungsverb in der Vergangenheit (said, told), rückt die Zeit meist einen Schritt zurück. Auch Pronomen und Zeitangaben ändern sich.', 'Reported speech ile birinin söylediğini aktarırsın. Giriş fiili geçmiş zamandaysa (said, told) zaman genellikle bir adım geriye gider. Zamirler ve zaman ifadeleri de değişir.'],
+    table: [['am / is → was', '“I am tired.” → She said she was tired.'], ['present → past', '“I work here.” → He said he worked there.'], ['past → past perfect', '“I called.” → She said she had called.'], ['will → would', '“I will help.” → He said he would help.'], ['Frage|Soru', '“Where do you live?” → She asked where I lived.']],
     q: [
-      ['If you ___ on time, you will get the job.', ['will be', 'are', 'were'], 1, ['Type 1: im if-Teil steht present simple.', 'Type 1: if bölümünde present simple kullanılır.']],
-      ['If I were rich, I ___ a school.', ['would build', 'will build', 'built'], 0, ['Type 2: if + past, dann would + Grundform.', 'Type 2: if + past, ardından would + yalın fiil.']],
-      ['If I ___ you, I would call them.', ['am', 'would be', 'were'], 2, ['Fester Ausdruck für Ratschläge: If I were you.', 'Öğüt verirken kalıp: If I were you.']],
-      ['She will be angry if we ___ late.', ['will be', 'are', 'would be'], 1, ['Das if steht hier hinten, trotzdem kein will im if-Teil.', 'If sonda olsa da if bölümünde will olmaz.']],
-      ['What would you do if you ___ your job?', ['lost', 'lose', 'would lose'], 0, ['Would im Hauptsatz verlangt past simple im if-Teil.', 'Ana cümlede would varsa if bölümünde past simple gelir.']]]},
+      ['“I am reliable.” → Leon said that he ___ reliable.', ['is being', 'was', 'has been'], 1, ['Am wird nach said zu was.', 'Said’den sonra am, was olur.']],
+      ['“I will send my application.” → Sara said she ___ her application.', ['would send', 'sends', 'will sent'], 0, ['Will wird zu would, danach steht die Grundform.', 'Will, would olur; ardından yalın fiil gelir.']],
+      ['Ms Grant ___ me that the work started at 7:30.', ['said', 'spoke', 'told'], 2, ['Mit Person direkt danach: told me. Said steht ohne Person oder mit to.', 'Hemen ardından kişi gelirse: told me. Said kişisiz ya da to ile kullanılır.']],
+      ['“Where do you live?” → He asked me where I ___.', ['did live', 'lived', 'do live'], 1, ['In der indirekten Frage steht kein do oder did, die Wortstellung ist wie im Aussagesatz.', 'Dolaylı soruda do ya da did kullanılmaz; sözcük sırası düz cümledeki gibidir.']],
+      ['“I finished school in June.” → Finn said he ___ school in June.', ['had finished', 'has finished', 'finishes'], 0, ['Past simple wird meist zu past perfect: had finished.', 'Past simple genellikle past perfect olur: had finished.']]]},
   listening: {
     title: 'The job interview',
     lines: [['Ms Grant', 'Good morning, Leon. Why would you like to do your work experience at our animal clinic?'], ['Leon', 'I have looked after my neighbours’ dogs since I was eleven, and I enjoy it a lot.'], ['Ms Grant', 'The work isn’t always nice. You would mostly clean cages in the first week.'], ['Leon', 'That’s fine. I don’t mind cleaning if I can learn something.'], ['Ms Grant', 'Good. We start at half past seven. Is that a problem?'], ['Leon', 'No, if I take the first bus, I will be here at quarter past seven.']],
@@ -166,6 +163,5 @@ const CONTENT = {
     points: [['Wer bist du und worum bewirbst du dich?', 'Kimsin ve neye başvuruyorsun?'], ['Welche Fähigkeiten und Erfahrungen hast du?', 'Hangi becerilerin ve deneyimlerin var?'], ['Warum passt der Betrieb zu dir?', 'Bu iş yeri neden sana uygun?'], ['Wann hast du Zeit?', 'Ne zaman uygunsun?']],
     help: ['Dear Sir or Madam,', 'I am writing to apply for', 'I have experience in', 'I would be grateful if', 'I look forward to hearing from you.', 'Yours faithfully,'],
     model: "Dear Sir or Madam,\nMy name is Elif Kaya and I am fourteen years old. I am writing to apply for a week of work experience at your bakery in April.\nI am in my last year at Mittelschule in Wels. I am reliable and friendly, and I enjoy working in a team. I have helped at our school café since September, so I have some experience in selling food. I also bake at home every weekend.\nI would like to work at your bakery because you make everything by hand. If I liked the job, I would apply for an apprenticeship next year.\nI am free from 12 to 16 April. I would be grateful if you could tell me what I should bring.\nI look forward to hearing from you.\nYours faithfully,\nElif Kaya"},
-  can: [['Ich kann über Berufswünsche sprechen.', 'Meslek hedeflerim hakkında konuşabilirim.'], ['Ich kann eine formelle E-Mail schreiben.', 'Resmî bir e-posta yazabilirim.'], ['Ich kann ein Bewerbungsgespräch verstehen.', 'Bir iş görüşmesini anlayabilirim.'], ['Ich kann über Möglichkeiten und Träume sprechen.', 'Olasılıklar ve hayaller hakkında konuşabilirim.']],
-  plan: [['Who I am', 'tense review'], ['My future job', 'if-clauses type 1 and 2'], ['Science and inventions', 'passive'], ['Living together', 'reported speech'], ['Travel and cultures', 'past perfect'], ['News and fake news', 'question tags, linking words'], ['Protecting nature', 'modal verbs, gerund / infinitive'], ['Ready for what’s next', 'exam practice, all skills']]
+  can: [['Ich kann über Berufswünsche sprechen.', 'Meslek hedeflerim hakkında konuşabilirim.'], ['Ich kann eine formelle E-Mail schreiben.', 'Resmî bir e-posta yazabilirim.'], ['Ich kann ein Bewerbungsgespräch verstehen.', 'Bir iş görüşmesini anlayabilirim.'], ['Ich kann wiedergeben, was andere gesagt haben.', 'Başkalarının söylediklerini aktarabilirim.']]
 }};

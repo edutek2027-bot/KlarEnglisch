@@ -1,5 +1,5 @@
-// Illustration: fünf Häuser. lit = Anzahl beleuchteter Fenster (0–6)
-const HOUSE_COLOR = {words:'#0f6f73', grammar:'#5b3f8c', listening:'#2f5aa8', reading:'#8a4a2b', writing:'#b3263a'};
+// Illustration: sechs Häuser. lit = Anzahl beleuchteter Fenster (0–6)
+const HOUSE_COLOR = {words:'#0f6f73', grammar:'#5b3f8c', listening:'#2f5aa8', reading:'#8a4a2b', writing:'#b3263a', speaking:'#7a5200'};
 function house(kind, lit) {
   let n = 0;
   const r = (x,y,w,h,f,e='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
@@ -26,6 +26,9 @@ function house(kind, lit) {
       + r(10,104,180,28,'#8a4a2b') + `<text x="100" y="124" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="600" font-size="17" fill="#fff">LIBRARY</text>`
       + r(18,132,164,120,'#c9824f') + row(144,[42,86,130]) + row(202,[42,130]) + door(83,206,'#5e2f1a') + win(91,216,18,14)
       + [18,66,120,168].map(x=>r(x,132,14,120,'#fbe6c6')+r(x+9,132,5,120,'#dcb888')).join('') + r(10,250,180,8,'#f3d3a4') + r(4,258,192,12,'#dcb888'),
+    speaking: () => r(14,84,172,186,'#e8ad2f') + shade(150,84,36,186) + p('M8 86V72H192V86Z','#6b4700') + p('M44 16h112q12 0 12 12v24q0 12-12 12H112L98 80V64H44q-12 0-12-12V28q0-12 12-12Z','#fff3df') + [72,100,128].map(x=>`<circle cx="${x}" cy="40" r="7" fill="#e2483d"/>`).join('')
+      + row(100,[32,86,140]) + sign(148,'CAFÉ','#6b4700') + p('M12 178H188L196 198H4Z','#e2483d') + row(210,[24,62],26,26) + win(102,210,26,26) + door(144,212,'#6b4700')
+      + r(30,252,44,5,'#6b4700') + r(49,257,6,13,'#6b4700') + r(86,252,44,5,'#6b4700') + r(105,257,6,13,'#6b4700'),
     writing: () => r(14,86,172,184,'#dc4a4a') + shade(150,86,36,184) + p('M6 88L22 50H64L100 22L136 50H178L194 88Z','#7c1728') + `<circle cx="100" cy="58" r="17" fill="#fff3df"/><path d="M100 47v11l8 5" fill="none" stroke="#33203f" stroke-width="3" stroke-linecap="round"/>`
       + row(102,[32,86,140]) + sign(150,'POST OFFICE','#7c1728') + row(196,[32,140]) + door(83,206,'#7c1728') + win(91,216,18,14)
       + p('M146 270v-44q0-14 17-14t17 14v44Z','#b3132a') + p('M142 228q0-20 21-20t21 20Z','#8c0d20') + r(152,234,22,5,'#33203f') + r(153,243,20,14,'#fff3df') + r(143,264,40,6,'#33203f')

@@ -1,7 +1,7 @@
 {
-const SK = ['words','grammar','listening','reading','writing'];
+const SK = ['words','grammar','listening','reading','speaking','writing'];
 const T = {
-  de:{words:'Wortschatz',grammar:'Grammatik',listening:'Hören',reading:'Lesen',writing:'Schreiben',home:'Start',mist:'Fehlerheft',plan:'Jahresplan',cls:'Klasse',lang:'Sprache',
+  de:{words:'Wortschatz',grammar:'Grammatik',listening:'Hören',reading:'Lesen',speaking:'Sprechen',sayIt:'Hör zu und antworte laut. Dann vergleiche mit dem Beispiel und bewerte dich selbst. Es wird nichts aufgenommen.',turn:'Deine Antwort',show:'Beispiel zeigen',ex:'So könntest du antworten',did:'Geschafft',more:'Noch üben',mono:'Frei sprechen',spOk:'Alles geschafft. Stark!',spNo:'Probier das Gespräch später noch einmal.',writing:'Schreiben',home:'Start',mist:'Fehlerheft',plan:'Jahresplan',cls:'Klasse',lang:'Sprache',
     h1:'Bring die Straße zum Leuchten',intro:'Jedes Haus trainiert einen Teil deines Englisch. Mit richtigen Antworten gehen die Fenster an.',lit:n=>`${n} von 6 Fenstern`,
     today:'Heute für dich',todayP:'Das bringt dir jetzt am meisten:',fix:n=>`${n} Fehler wiederholen`,fixP:'Was falsch war, kommt hier noch einmal.',weak:'Hier leuchtet noch am wenigsten.',next:'Danach weitermachen.',
     can:'Das kann ich schon',canP:'Schätz dich ehrlich ein. Das sieht nur du.',back:'Zurück zur Straße',listen:'Anhören',slow:'Langsam',stop:'Stopp',
@@ -10,9 +10,9 @@ const T = {
     script:'Das hast du gehört',tap:'Tippe auf unterstrichene Wörter für die Übersetzung.',hear:'Hör zuerst einmal ganz zu. Lies dann die Fragen und hör noch einmal.',noTts:'Dein Browser kann gerade nicht vorlesen. Hier ist der Text zum Mitlesen.',
     task:'Aufgabe',help:'Satzanfänge zum Einfügen',your:'Dein Text',wc:(n,m)=>`${n} von mindestens ${m} Wörtern`,checks:'Selbst-Check',checkNote:'Geprüft werden Form und typische Fehler, nicht der Inhalt und nicht die ganze Grammatik.',yes:'passt',nope:'offen',model:'Beispieltext ansehen',hide:'Beispieltext ausblenden',saveW:'Text abgeben',savedW:'Abgegeben. Deine Fenster sind aktualisiert.',
     c:['Genug Wörter','Jeder Satz beginnt groß','„I“ ist immer großgeschrieben','Der Text endet mit Satzzeichen oder Gruß','Mindestens zwei Bindewörter (and, but, because …)','Keine typischen Fehler gefunden'],
-    mistP:'Beantworte die Frage richtig, dann verschwindet sie aus dem Heft.',mist0:'Keine offenen Fehler. Such dir ein Haus aus und übe weiter.',planP:l=>`Acht Themen für ein Schuljahr, ungefähres Niveau ${l}.`,ready:'zum Ausprobieren bereit',
-    foot:'Prototyp mit einem spielbaren Thema pro Klasse. Der gezeigte Fortschritt ist ein Beispiel. Themen und Niveaus sind ein Vorschlag, noch nicht mit Lehrplan oder Schulbuch abgeglichen.',foot2:'Prototyp mit einem spielbaren Thema pro Klasse. Themen und Niveaus sind ein Vorschlag, noch nicht mit Lehrplan oder Schulbuch abgeglichen.',reset:'Fortschritt auf null'},
-  tr:{words:'Kelime',grammar:'Gramer',listening:'Dinleme',reading:'Okuma',writing:'Yazma',home:'Başlangıç',mist:'Hata defteri',plan:'Yıllık plan',cls:'Sınıf',lang:'Dil',
+    mistP:'Beantworte die Frage richtig, dann verschwindet sie aus dem Heft.',mist0:'Keine offenen Fehler. Such dir ein Haus aus und übe weiter.',planP:l=>`Acht Themen für ein Schuljahr, ungefähres Niveau ${l}.`,ready:'zum Ausprobieren bereit',src:'Grundlage dieses Plans',srcP:'Themenbereiche aus dem österreichischen Lehrplan der Mittelschule. Grammatik je Klasse nach dem Kernstoff Englisch Unterstufe des BORG Wiener Neustadt (2021) und der Reihe MORE! 1–4. Die Reihenfolge der Themen ist ein Vorschlag; deine Schule kann anders planen.',
+    foot:'Prototyp mit einem spielbaren Thema pro Klasse. Der gezeigte Fortschritt ist ein Beispiel. Worauf die Themen beruhen, steht im Jahresplan.',foot2:'Prototyp mit einem spielbaren Thema pro Klasse. Worauf die Themen beruhen, steht im Jahresplan.',reset:'Fortschritt auf null'},
+  tr:{words:'Kelime',grammar:'Gramer',listening:'Dinleme',reading:'Okuma',speaking:'Konuşma',sayIt:'Dinle ve yüksek sesle cevap ver. Sonra örnekle karşılaştır ve kendini değerlendir. Ses kaydı yapılmaz.',turn:'Senin cevabın',show:'Örneği göster',ex:'Şöyle cevap verebilirsin',did:'Başardım',more:'Daha çalışmalıyım',mono:'Serbest konuşma',spOk:'Hepsini başardın. Harika!',spNo:'Konuşmayı daha sonra tekrar dene.',writing:'Yazma',home:'Başlangıç',mist:'Hata defteri',plan:'Yıllık plan',cls:'Sınıf',lang:'Dil',
     h1:'Sokağın ışıklarını yak',intro:'Her bina İngilizcenin bir bölümünü çalıştırır. Doğru cevaplarla pencereler aydınlanır.',lit:n=>`6 pencereden ${n}`,
     today:'Bugün senin için',todayP:'Şu an sana en çok bunlar yarar:',fix:n=>`${n} hatayı tekrarla`,fixP:'Yanlış yaptıkların burada tekrar gelir.',weak:'En az ışık burada yanıyor.',next:'Sonra buradan devam et.',
     can:'Bunları yapabiliyorum',canP:'Kendini dürüstçe değerlendir. Bunu yalnızca sen görürsün.',back:'Sokağa dön',listen:'Dinle',slow:'Yavaş',stop:'Durdur',
@@ -21,14 +21,14 @@ const T = {
     script:'Dinlediğin metin',tap:'Çevirisini görmek için altı çizili kelimelere dokun.',hear:'Önce bir kez baştan sona dinle. Sonra soruları oku ve tekrar dinle.',noTts:'Tarayıcın şu anda sesli okuyamıyor. Metni buradan okuyabilirsin.',
     task:'Görev',help:'Eklenebilir cümle başlangıçları',your:'Metnin',wc:(n,m)=>`En az ${m} kelimeden ${n}`,checks:'Kendini kontrol et',checkNote:'Biçim ve sık yapılan hatalar kontrol edilir; içerik ve gramerin tamamı kontrol edilmez.',yes:'tamam',nope:'eksik',model:'Örnek metni göster',hide:'Örnek metni gizle',saveW:'Metni teslim et',savedW:'Teslim edildi. Pencerelerin güncellendi.',
     c:['Yeterli kelime','Her cümle büyük harfle başlıyor','“I” her zaman büyük','Metin noktalama ya da selamla bitiyor','En az iki bağlaç (and, but, because …)','Sık yapılan hata bulunmadı'],
-    mistP:'Soruyu doğru cevaplayınca defterden silinir.',mist0:'Açık hatan yok. Bir bina seç ve çalışmaya devam et.',planP:l=>`Bir okul yılı için sekiz konu, yaklaşık seviye ${l}.`,ready:'denemeye hazır',
-    foot:'Her sınıf için bir konusu çalışan prototip. Gösterilen ilerleme örnektir. Konular ve seviyeler öneridir; müfredat ya da ders kitabıyla henüz karşılaştırılmadı.',foot2:'Her sınıf için bir konusu çalışan prototip. Konular ve seviyeler öneridir; müfredat ya da ders kitabıyla henüz karşılaştırılmadı.',reset:'İlerlemeyi sıfırla'}
+    mistP:'Soruyu doğru cevaplayınca defterden silinir.',mist0:'Açık hatan yok. Bir bina seç ve çalışmaya devam et.',planP:l=>`Bir okul yılı için sekiz konu, yaklaşık seviye ${l}.`,ready:'denemeye hazır',src:'Bu planın dayanağı',srcP:'Konu alanları Avusturya Mittelschule müfredatından alındı. Sınıflara göre gramer, BORG Wiener Neustadt’ın Englisch Unterstufe temel konularına (2021) ve MORE! 1–4 serisine dayanıyor. Konuların sırası bir öneridir; okulun farklı planlayabilir.',
+    foot:'Her sınıf için bir konusu çalışan prototip. Gösterilen ilerleme örnektir. Konuların dayanağı yıllık planda yazıyor.',foot2:'Her sınıf için bir konusu çalışan prototip. Konuların dayanağı yıllık planda yazıyor.',reset:'İlerlemeyi sıfırla'}
 };
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const KEY = 'klarenglisch-v1';
 const sample = () => ({lang:(navigator.language||'').startsWith('tr')?'tr':'de', cls:1, sample:true, draft:{}, can:{'1.0':true,'2.0':true,'3.0':true,'4.0':true},
-  best:Object.fromEntries([1,2,3,4].flatMap(c=>[[c+'.words',5],[c+'.grammar',4],[c+'.listening',2],[c+'.reading',4],[c+'.writing',0]])),
+  best:Object.fromEntries([1,2,3,4].flatMap(c=>[[c+'.words',5],[c+'.grammar',4],[c+'.listening',2],[c+'.reading',4],[c+'.speaking',1],[c+'.writing',0]])),
   err:[1,2,3,4].flatMap(c=>[c+'.words.0',c+'.grammar.3'])});
 let S, Q = null, ttsFail = false, playing = 0;
 const t = k => T[S.lang][k], L = a => a[S.lang==='de'?0:1], C = () => CONTENT[S.cls];
@@ -52,6 +52,7 @@ function say(lines, rate=.95){
 }
 
 // --- Fragen
+const startSpeak = () => { Q={s:'speaking',i:0,right:0,show:false}; };
 function question(key){
   const [c,s,i] = key.split('.'), d = CONTENT[c];
   if(s==='words'){ const w=d.words[i]; return {key, type:1, q:S.lang==='de'?w[1]:w[2], a:w[0], why:w[3]}; }
@@ -100,6 +101,23 @@ function checks(x){
 }
 const checkHtml = () => { const k=checks(S.draft[S.cls]||''); return `<p><b>${t('wc')(k.n,C().writing.min)}</b></p><ul class="checks">${t('c').map((c,i)=>`<li class="${k.r[i]?'ok':'no'}"><span>${c}</span><b>${k.r[i]?t('yes'):t('nope')}</b></li>`).join('')}</ul>`; };
 
+// --- Sprechen: Rollenspiel mit Selbsteinschätzung, ohne Mikrofon
+const speakStep = () => { const d=C().speaking, x=d.turns[Q.i]; return x ? {en:x[0],hint:S.lang==='de'?x[1]:x[2],model:x[3]} : {hint:S.lang==='de'?d.talk[0]:d.talk[1],model:d.talk[2]}; };
+function rate(ok){
+  Q.right+=ok; Q.i++; Q.show=false; stopSay();
+  if(Q.i>C().speaking.turns.length){ Q.done=true; setBest('speaking',Q.right); }
+  render(); ($('#result')||$('[data-do=hearTurn]')||$('[data-do=show]')).focus();
+}
+function speakHtml(){
+  const n=C().speaking.turns.length+1;
+  if(Q.done) return `<div class="quiz stack" id="result" tabindex="-1"><h2>${t('lit')(Q.right)}</h2><p>${Q.right===n?t('spOk'):t('spNo')}</p><div class="row"><a class="btn" href="#home">${t('back')}</a><button class="btn alt" data-do="again">${t('again')}</button></div></div>`;
+  const x=speakStep();
+  return `<div class="quiz stack"><small>${Q.i+1} / ${n}</small><div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  ${x.en?`<p class="q" lang="en">${x.en}</p><button class="btn alt" data-do="hearTurn">${t('listen')}</button>`:`<h2>${t('mono')}</h2>`}
+  <p><b>${t('turn')}:</b> ${x.hint}</p>
+  ${Q.show?`<div class="fb ok"><b>${t('ex')}</b><br><span lang="en">${x.model}</span></div><div class="row"><button class="say" data-do="hearModel">${t('listen')}</button></div><div class="row"><button class="btn" data-do="did">${t('did')}</button><button class="btn alt" data-do="more">${t('more')}</button></div>`:`<button class="btn" data-do="show">${t('show')}</button>`}</div>`;
+}
+
 // --- Seiten
 const hero = (s,title,p='') => `<section class="hero" style="background:${HOUSE_COLOR[s]}"><div class="w"><div class="stack"><a href="#home">${t('back')}</a><h1 lang="en">${title}</h1><p>${t(s)}. ${p}</p></div>${house(s,best(s))}</div></section>`;
 const views = {
@@ -114,10 +132,11 @@ const views = {
   grammar(){ const g=C().grammar; if(!Q) startQuiz('grammar'); return hero('grammar',g.title)+`<section class="sec"><div class="w two"><div class="stack"><p>${L(g.rule)}</p><table class="rule">${g.table.map(r=>`<tr><td>${r[0].split('|')[S.lang==='de'?0:r[0].includes('|')?1:0]}</td><td lang="en">${r[1]}</td></tr>`).join('')}</table></div>${quizHtml()}</div></section>`; },
   listening(){ const l=C().listening; if(!Q) startQuiz('listening'); return hero('listening',l.title,t('hear'))+`<section class="sec"><div class="w two"><div class="stack"><div class="row"><button class="btn" data-do="play">${t('listen')}</button><button class="btn alt" data-do="slow">${t('slow')}</button><button class="btn alt" data-do="stop">${t('stop')}</button></div>${ttsFail?`<p>${t('noTts')}</p>`:''}${ttsFail||Q.done?`<h3>${t('script')}</h3><div class="text stack" lang="en">${scriptHtml()}</div>`:''}</div>${quizHtml()}</div></section>`; },
   reading(){ const r=C().reading; if(!Q) startQuiz('reading'); return hero('reading',r.title,t('tap'))+`<section class="sec"><div class="w two"><div class="text stack" lang="en">${textHtml()}</div>${quizHtml()}</div></section>`; },
+  speaking(){ if(!Q) startSpeak(); return hero('speaking',C().speaking.title)+`<section class="sec"><div class="w two"><div class="stack"><p>${t('sayIt')}</p>${ttsFail?`<p class="mut">${t('noTts')}</p>`:''}</div>${speakHtml()}</div></section>`; },
   writing(){ const w=C().writing; return hero('writing',w.title,L(w.task))+`<section class="sec"><div class="w two"><div class="stack"><h2>${t('task')}</h2><ul>${w.points.map(p=>`<li>${L(p)}</li>`).join('')}</ul><h3>${t('help')}</h3><div class="chips" lang="en">${w.help.map((h,i)=>`<button data-help="${i}">${h}</button>`).join('')}</div><label for="draft"><b>${t('your')}</b></label><textarea id="draft" lang="en" spellcheck="false">${esc(S.draft[S.cls]||'')}</textarea></div>
     <div class="quiz stack"><h2>${t('checks')}</h2><div id="checks">${checkHtml()}</div><small style="display:block">${t('checkNote')}</small><div class="row"><button class="btn" data-do="submit">${t('saveW')}</button><button class="btn alt" data-do="model">${Q?.model?t('hide'):t('model')}</button></div><p id="saved" aria-live="polite"></p>${Q?.model?`<div class="text" lang="en" style="white-space:pre-line">${w.model}</div>`:''}</div></div></section>`; },
   mistakes(){ if(!Q&&errs().length) startQuiz('mistakes'); return `<section class="sec"><div class="w stack"><h1>${t('mist')}</h1><p>${Q?t('mistP'):t('mist0')}</p>${Q?quizHtml():`<a class="btn" href="#home">${t('back')}</a>`}</div></section>`; },
-  plan(){ return `<section class="sec"><div class="w stack"><h1>${t('plan')}, ${S.cls}. ${t('cls')}</h1><p>${t('planP')(C().level)}</p><ol class="plan">${C().plan.map(p=>`<li><b lang="en">${p[0]}</b><span lang="en">${p[1]}</span>${p[0]===C().topic?` <em>${t('ready')}</em>`:''}</li>`).join('')}</ol></div></section>`; }
+  plan(){ return `<section class="sec"><div class="w stack"><h1>${t('plan')}, ${S.cls}. ${t('cls')}</h1><p>${t('planP')(C().level)}</p><ol class="plan">${C().plan.map(p=>`<li><b lang="en">${p[0]}</b><span>${L([p[1],p[2]])}</span><br><span class="mut" lang="en">${p[3]}</span>${p[0]===C().topic?`<br><em>${t('ready')}</em>`:''}</li>`).join('')}</ol><h3>${t('src')}</h3><p class="mut">${t('srcP')}</p></div></section>`; }
 };
 function render(){
   const r=route(); document.documentElement.lang=S.lang;
@@ -135,8 +154,9 @@ document.addEventListener('click', e=>{
   else if(d.say) say([C().words[d.say][0], C().words[d.say][3]]);
   else if(d.gloss){ if(!b.dataset.open){ b.dataset.open=1; b.append(` (${d.gloss})`); } else { delete b.dataset.open; b.lastChild.remove(); } }
   else if(d.help){ const a=$('#draft'), h=C().writing.help[d.help], pre=a.value.slice(0,a.selectionStart), post=a.value.slice(a.selectionEnd); const ins=(pre&&!/\s$/.test(pre)?' ':'')+h+' '; a.value=pre+ins+post; a.focus(); a.selectionStart=a.selectionEnd=(pre+ins).length; draft(); }
-  else ({start(){ startQuiz('words'); render(); $('#typed').focus(); }, next, again(){ const s=Q.s; Q=null; if(s!=='words') startQuiz(s); render(); app.focus(); },
+  else ({start(){ startQuiz('words'); render(); $('#typed').focus(); }, next, again(){ const s=Q.s; Q=null; if(s==='speaking') startSpeak(); else if(s!=='words') startQuiz(s); render(); app.focus(); },
     play(){ say(C().listening.lines.map(l=>l[1])); }, slow(){ say(C().listening.lines.map(l=>l[1]),.7); }, stop:stopSay,
+    hearTurn(){ say([speakStep().en]); }, hearModel(){ say([speakStep().model]); }, show(){ Q.show=true; render(); $('[data-do=did]').focus(); }, did(){ rate(1); }, more(){ rate(0); },
     model(){ Q=Q?.model?null:{model:true}; render(); $('[data-do=model]').focus(); },
     submit(){ const r=checks(S.draft[S.cls]||'').r; const n=r.filter(Boolean).length; setBest('writing', r[0]?n:Math.min(n,3)); render(); $('#saved').textContent=t('savedW'); $('[data-do=submit]').focus(); },
     reset(){ S={...S,best:{},err:[],can:{},draft:{},sample:false}; save(); go(); }})[d.do]?.();
